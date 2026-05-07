@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THX Ses Merkezi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="noir">
+  <canvas id="motionCanvas" aria-hidden="true"></canvas>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="Ana gezinme">
+        <div class="brand">
+          <span class="brand-mark">THX</span>
+          <span>Ses Merkezi</span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-button" id="printPage" type="button">Yazdır</button>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Razer BlackShark V3 Pro için kişisel panel</p>
+          <h1>Oyunların ve müzik uygulamaların için tek yerde THX ayarları.</h1>
+          <p class="hero-text">Bilgisayarında görünen Steam, Epic, XboxGames, Riot ve medya uygulamalarına göre hazırlandı. Her oyun için ayrı rekabetçi EQ var; Synapse içindeki 10 bant ekrana doğrudan bu değerleri girebilirsin.</p>
+          <div class="hero-stats" aria-label="Özet">
+            <span><strong id="gameCount">0</strong> oyun</span>
+            <span><strong id="musicCount">0</strong> medya</span>
+            <span><strong>10</strong> EQ bandı</span>
+          </div>
+        </div>
+        <div class="now-card" aria-live="polite">
+          <span class="status-pill">Aktif Profil</span>
+          <h2 id="activeTitle">Warzone</h2>
+          <p id="activeSummary">Ayak sesi ve yön hissi öncelikli rekabetçi ayar.</p>
+          <div class="mini-eq" id="miniEq"></div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="control-band" aria-label="Kontroller">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Oyun, uygulama veya kaynak ara">
+        </div>
+        <div class="segmented" id="categoryFilters" aria-label="Kategori filtreleri"></div>
+        <div class="theme-picker" id="themePicker" aria-label="Tema seçimi"></div>
+      </section>
+
+      <section class="spotlight">
+        <div>
+          <p class="section-kicker">Öne çıkanlar</p>
+          <h2>Her oyun için ayrı rekabetçi profil</h2>
+        </div>
+        <div class="preset-strip" id="presetStrip"></div>
+      </section>
+
+      <section class="layout">
+        <aside class="sidebar">
+          <p class="section-kicker">Synapse girişi</p>
+          <ol class="setup-list">
+            <li>Synapse içinde kulaklığı aç.</li>
+            <li>Sound bölümünde THX Spatial Audio seç.</li>
+            <li>Audio Equalizer altında yeni profil oluştur.</li>
+            <li>31Hz ile 16kHz arasındaki değerleri gir.</li>
+            <li>Oyun içi ses çıkışını Headphones/Headset yap.</li>
+          </ol>
+          <div class="note-card">
+            <strong>CS2 notu</strong>
+            <p>CS2 içinde Stereo kulaklık ve HRTF açık kullan. THX açık kalabilir; oyun içinde ekstra surround açma.</p>
+          </div>
+          <div class="note-card">
+            <strong>Rekabetçi mantık</strong>
+            <p>Oyun profillerinde 31-250Hz alanı temizlenir, 1k-8k arası ipuçları öne alınır. Ama her oyunda patlama, yetenek, araç, diyalog ve çevre sesi yoğunluğu farklı olduğu için değerler tek tek ayrıldı.</p>
+          </div>
+        </aside>
+
+        <section class="content-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Tüm bulunanlar</p>
+              <h2>Profil kartları</h2>
+            </div>
+            <button class="ghost-button" id="copyActive" type="button">Aktif EQ kopyala</button>
+          </div>
+          <div class="cards" id="cards"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
